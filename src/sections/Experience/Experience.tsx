@@ -3,6 +3,12 @@ import './experience.css';
 
 const experiences = [
   {
+    company: 'Doping Hafıza',
+    role: 'Management Trainee (MT)',
+    period: 'Eki — Kas 2026',
+    location: 'İstanbul · Ofisten',
+  },
+  {
     company: 'NeveraTech',
     role: 'Frontend Developer',
     period: 'Şub — Mar 2026',

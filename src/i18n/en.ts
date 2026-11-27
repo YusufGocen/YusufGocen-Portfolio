@@ -23,6 +23,7 @@ export const english: Record<string, string> = {
   'Deneyim.': 'Experience.',
   'Web ve mobil geliştirme yolculuğum.':
     'My journey in web and mobile development.',
+  'Eki — Kas 2026': 'Oct — Nov 2026',
   'Şub — Mar 2026': 'Feb — Mar 2026',
   'Eyl 2025 — Oca 2026': 'Sep 2025 — Jan 2026',
   'Ağu — Eyl 2025': 'Aug — Sep 2025',
