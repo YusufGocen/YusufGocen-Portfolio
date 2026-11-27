@@ -7,6 +7,13 @@ export function AssistantWidget({ visible }: { visible: boolean }) {
   const english = language === 'en';
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const frame = useRef<HTMLIFrameElement>(null);
+  const assistantUrl = new URL(
+    import.meta.env.VITE_ASSISTANT_URL ||
+      'https://ai-yusuf-assistant.vercel.app/embed',
+  );
+  const [initialLanguage] = useState(language);
+  assistantUrl.searchParams.set('language', initialLanguage);
   const launcher = useRef<HTMLButtonElement>(null);
 
   const closePanel = () => {
@@ -18,6 +25,28 @@ export function AssistantWidget({ visible }: { visible: boolean }) {
     setMounted(false);
     closePanel();
   };
+
+  const syncLanguage = () => {
+    frame.current?.contentWindow?.postMessage(
+      { type: 'portfolio-assistant-language', language },
+      assistantUrl.origin,
+    );
+  };
+
+  useEffect(syncLanguage, [language, mounted]);
+
+  useEffect(() => {
+    const onMessage = (event: MessageEvent) => {
+      if (
+        event.origin !== assistantUrl.origin ||
+        event.source !== frame.current?.contentWindow
+      )
+        return;
+      if (event.data?.type === 'portfolio-assistant-minimize') closePanel();
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, [assistantUrl.origin]);
 
   useEffect(() => {
     if (!open) return;
@@ -67,7 +96,9 @@ export function AssistantWidget({ visible }: { visible: boolean }) {
             </button>
           </div>
           <iframe
-            src="https://ai-yusuf-assistant.vercel.app/embed"
+            ref={frame}
+            src={assistantUrl.href}
+            onLoad={syncLanguage}
             title={english ? 'Yusuf’s AI Assistant' : 'Yusuf’un AI Asistanı'}
             className="portfolio-assistant-frame"
           />

@@ -163,3 +163,20 @@
 .portfolio-assistant[hidden] {
   display: none;
 }
+
+.portfolio-assistant {
+  bottom: max(20px, env(safe-area-inset-bottom));
+}
+.portfolio-assistant-controls button {
+  min-width: 40px;
+  min-height: 40px;
+}
+@media (max-width: 480px) {
+  .portfolio-assistant {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  .portfolio-assistant-panel {
+    max-height: calc(100dvh - 120px - env(safe-area-inset-bottom));
+  }
+}
