@@ -1,25 +1,124 @@
-.portfolio-assistant { position: fixed; right: 24px; bottom: 20px; z-index: 50; font-family: inherit; }
-.portfolio-assistant-launcher { position: relative; display: block; width: 76px; height: 76px; margin-left: auto; padding: 0; border: 0; background: transparent; cursor: pointer; transition: transform .2s ease; }
-.portfolio-assistant-launcher img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 5px 10px rgb(29 108 223 / 18%)); }
-.portfolio-assistant-launcher:hover { transform: translateY(-3px); }
-.portfolio-assistant-launcher:focus-visible { outline: 2px solid #087cf8; border-radius: 22px; outline-offset: 3px; }
-.portfolio-assistant-label { position: absolute; right: 88px; top: 22px; white-space: nowrap; padding: 9px 13px; background: white; border: 1px solid #e1edff; border-radius: 14px; color: #24476d; font-size: 13px; box-shadow: 0 5px 20px #14376112; }
-.portfolio-assistant-panel { width: min(400px, calc(100vw - 32px)); height: min(580px, calc(100dvh - 124px)); margin-bottom: 12px; border: 1px solid #cde4ff; border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 18px 65px #173c6c26; }
-.portfolio-assistant-panel:not([hidden]) { display: flex; flex-direction: column; animation: widget-open .2s ease-out; }
-.portfolio-assistant-controls { display: flex; align-items: center; gap: 4px; padding: 5px 10px 3px 18px; background: #f6fbff; }
-.portfolio-assistant-controls span { flex: 1; font-size: 10px; letter-spacing: .06em; color: #6483a4; }
-.portfolio-assistant-controls button { display: grid; place-items: center; width: 36px; height: 32px; cursor: pointer; color: #45627f; border-radius: 9px; }
-.portfolio-assistant-controls button:hover { background: #e2f0ff; }
-.portfolio-assistant-frame { display: block; width: 100%; flex: 1; min-height: 0; border: 0; }
-@keyframes widget-open { from { opacity: 0; transform: translateY(10px); } }
+.portfolio-assistant {
+  position: fixed;
+  right: 24px;
+  bottom: 20px;
+  z-index: 50;
+  font-family: inherit;
+}
+.portfolio-assistant-launcher {
+  position: relative;
+  display: block;
+  width: 76px;
+  height: 76px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.portfolio-assistant-launcher img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 10px rgb(29 108 223 / 18%));
+}
+.portfolio-assistant-launcher:hover {
+  transform: translateY(-3px);
+}
+.portfolio-assistant-launcher:focus-visible {
+  outline: 2px solid #087cf8;
+  border-radius: 22px;
+  outline-offset: 3px;
+}
+.portfolio-assistant-label {
+  position: absolute;
+  right: 88px;
+  top: 22px;
+  white-space: nowrap;
+  padding: 9px 13px;
+  background: white;
+  border: 1px solid #e1edff;
+  border-radius: 14px;
+  color: #24476d;
+  font-size: 13px;
+  box-shadow: 0 5px 20px #14376112;
+}
+.portfolio-assistant-panel {
+  width: min(400px, calc(100vw - 32px));
+  height: min(580px, calc(100dvh - 124px));
+  margin-bottom: 12px;
+  border: 1px solid #cde4ff;
+  border-radius: 24px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 18px 65px #173c6c26;
+}
+.portfolio-assistant-panel:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  animation: widget-open 0.2s ease-out;
+}
+.portfolio-assistant-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px 3px 18px;
+  background: #f6fbff;
+}
+.portfolio-assistant-controls span {
+  flex: 1;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: #6483a4;
+}
+.portfolio-assistant-controls button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 32px;
+  cursor: pointer;
+  color: #45627f;
+  border-radius: 9px;
+}
+.portfolio-assistant-controls button:hover {
+  background: #e2f0ff;
+}
+.portfolio-assistant-frame {
+  display: block;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  border: 0;
+}
+@keyframes widget-open {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
 @media (max-width: 480px) {
-  .portfolio-assistant { right: 12px; bottom: 12px; }
-  .portfolio-assistant-panel { width: calc(100vw - 24px); height: calc(100dvh - 112px); border-radius: 20px; }
-  .portfolio-assistant-launcher { width: 68px; height: 68px; }
+  .portfolio-assistant {
+    right: 12px;
+    bottom: 12px;
+  }
+  .portfolio-assistant-panel {
+    width: calc(100vw - 24px);
+    height: calc(100dvh - 112px);
+    border-radius: 20px;
+  }
+  .portfolio-assistant-launcher {
+    width: 68px;
+    height: 68px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .portfolio-assistant-panel:not([hidden]) { animation: none; }
-  .portfolio-assistant-launcher { transition: none; }
+  .portfolio-assistant-panel:not([hidden]) {
+    animation: none;
+  }
+  .portfolio-assistant-launcher {
+    transition: none;
+  }
 }
 
 .portfolio-assistant-launcher {
@@ -27,17 +126,23 @@
 }
 .portfolio-assistant-launcher:hover,
 .portfolio-assistant-launcher:focus-visible,
-.portfolio-assistant-launcher[aria-expanded="true"] {
+.portfolio-assistant-launcher[aria-expanded='true'] {
   animation-play-state: paused;
 }
 @keyframes assistant-float {
-  0%, 100% { transform: translateY(0) rotate(-1deg); }
-  50% { transform: translateY(-5px) rotate(1deg); }
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(1deg);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .portfolio-assistant-launcher { animation: none; }
+  .portfolio-assistant-launcher {
+    animation: none;
+  }
 }
-
 
 .portfolio-assistant-controls button {
   border: 0;
@@ -45,6 +150,16 @@
   font-size: 24px;
   line-height: 1;
 }
-.portfolio-assistant-controls button:hover { background: #e2f0ff; }
-.portfolio-assistant-launcher img { display: block; }
-.portfolio-assistant-panel[hidden] { display: none; }
+.portfolio-assistant-controls button:hover {
+  background: #e2f0ff;
+}
+.portfolio-assistant-launcher img {
+  display: block;
+}
+.portfolio-assistant-panel[hidden] {
+  display: none;
+}
+
+.portfolio-assistant[hidden] {
+  display: none;
+}
