@@ -374,6 +374,12 @@
   .hero-meta {
     bottom: 10px;
     padding-top: 2px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+  }
+  .hero-meta .scroll-cue {
+    justify-self: end;
   }
 }
 
