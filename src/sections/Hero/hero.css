@@ -20,7 +20,7 @@
 .hero-art {
   position: absolute;
   inset: 0;
-  background-image: url('/images/earth-moon-reference-sharp.png');
+  background-image: url('/images/earth-moon-detailed.png');
   background-size: cover;
   background-position: center;
   filter: none;
