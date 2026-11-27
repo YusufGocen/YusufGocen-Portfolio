@@ -369,11 +369,11 @@
   background: none;
 }
 
-/* Gezegen ile alt bilgi çizgisi arasında daha fazla boşluk. */
+/* Alt bilgi yerini korurken ayırıcı çizgiyi aşağı yaklaştır. */
 @media (min-width: 761px) {
   .hero-meta {
     bottom: 10px;
-    padding-top: 14px;
+    padding-top: 2px;
   }
 }
 
