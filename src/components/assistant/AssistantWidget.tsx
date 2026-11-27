@@ -14,6 +14,11 @@ export function AssistantWidget({ visible }: { visible: boolean }) {
     launcher.current?.focus();
   };
 
+  const resetAndClosePanel = () => {
+    setMounted(false);
+    closePanel();
+  };
+
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
@@ -55,7 +60,7 @@ export function AssistantWidget({ visible }: { visible: boolean }) {
             </button>
             <button
               type="button"
-              onClick={closePanel}
+              onClick={resetAndClosePanel}
               aria-label={english ? 'Close chat' : 'Sohbeti kapat'}
             >
               ×
