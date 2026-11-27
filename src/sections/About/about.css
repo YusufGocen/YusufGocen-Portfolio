@@ -1,5 +1,5 @@
 .about-section {
-  padding: clamp(64px, 7vw, 110px) var(--space) 44px;
+  padding: clamp(40px, 4vw, 64px) var(--space) 30px;
   position: relative;
   overflow: hidden;
   background:
@@ -34,11 +34,11 @@
   margin: auto;
 }
 .about-title {
-  font-size: clamp(42px, 7.2vw, 120px);
+  font-size: clamp(38px, 5.4vw, 88px);
   line-height: 1.1;
   letter-spacing: -0.028em;
   font-weight: 600;
-  margin: 30px 0 44px;
+  margin: 20px 0 28px;
   white-space: nowrap;
 }
 .about-title span {
@@ -53,14 +53,14 @@
   padding-right: 24px;
 }
 .about-copy > p {
-  font-size: clamp(18px, 1.9vw, 29px);
-  line-height: 1.5;
+  font-size: clamp(17px, 1.55vw, 23px);
+  line-height: 1.45;
   letter-spacing: -0.02em;
-  margin: 12px 0 28px;
+  margin: 10px 0 20px;
   max-width: 570px;
 }
 .education {
-  margin-top: 32px;
+  margin-top: 22px;
 }
 .education:before {
   content: '';
@@ -77,14 +77,14 @@
   font-weight: 600;
 }
 .education h3 {
-  font-size: clamp(18px, 1.65vw, 24px);
+  font-size: clamp(17px, 1.4vw, 21px);
   letter-spacing: -0.025em;
   font-weight: 600;
   margin: 12px 0 6px;
 }
 .education p {
   color: #647f9f;
-  font-size: clamp(15px, 1.4vw, 20px);
+  font-size: clamp(14px, 1.2vw, 17px);
   margin: 0;
 }
 .education-meta {
@@ -108,10 +108,12 @@
 }
 .about-art {
   min-width: 0;
+  width: 90%;
+  justify-self: center;
 }
 .about-footer {
   border-top: 1px solid #638abc60;
-  margin-top: 88px;
+  margin-top: 42px;
   padding-top: 18px;
   font-size: 11px;
   letter-spacing: 0.22em;
@@ -521,13 +523,13 @@
     padding-left: 12px;
   }
   .about-footer {
-    margin-top: 80px;
+    margin-top: 40px;
   }
 }
 @media (max-width: 700px) {
   .about-title {
     white-space: normal;
-    font-size: clamp(42px, 10vw, 64px);
+    font-size: clamp(36px, 8vw, 52px);
     margin-bottom: 28px;
   }
   .about-content {
@@ -538,7 +540,7 @@
     padding-right: 0;
   }
   .about-copy > p {
-    font-size: 19px;
+    font-size: 17px;
   }
   .education {
     margin-top: 24px;
@@ -550,7 +552,7 @@
     padding-bottom: 30px;
   }
   .about-footer {
-    margin-top: 45px;
+    margin-top: 26px;
   }
   .landscape {
     height: clamp(100px, 26vw, 160px);
