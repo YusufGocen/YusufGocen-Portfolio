@@ -446,10 +446,10 @@
 
 /* İlk tasarımın koyu tonları ile yeni görselin detayları arasında denge. */
 .hero-art {
-  filter: brightness(0.88) saturate(0.88) contrast(1.04);
+  filter: brightness(1.12) saturate(1.18) contrast(1.02);
 }
 .hero-art::after {
   background:
-    linear-gradient(0deg, #020b22ba 0%, #03132f70 20%, transparent 48%),
-    radial-gradient(ellipse at 71% 52%, transparent 0%, transparent 25%, #020b244d 53%, #020b2466 100%);
+    linear-gradient(0deg, #020b2250 0%, #03132f24 20%, transparent 48%),
+    radial-gradient(ellipse at 71% 52%, transparent 0%, transparent 25%, #020b2414 53%, #020b2424 100%);
 }
