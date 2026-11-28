@@ -8,7 +8,11 @@
   --ice: #e5edf8;
   --navy: #071224;
   --blue: #2d67b8;
-  --space: clamp(24px, 5vw, 88px);
+  --space: clamp(20px, 5vw, 96px);
+  --content-width: 1760px;
+  --section-padding: clamp(40px, 6svh, 88px);
+  --section-title: clamp(40px, 4.5vw, 80px);
+  --section-body: clamp(17px, 1.25vw, 22px);
 }
 * {
   box-sizing: border-box;
@@ -51,5 +55,12 @@ html {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* Küçük ekranlarda başlıklar aynı ölçekte kalır, içerik doğal olarak uzar. */
+@media (max-width: 900px) {
+  :root {
+    --section-title: clamp(36px, 5vw, 44px);
   }
 }
