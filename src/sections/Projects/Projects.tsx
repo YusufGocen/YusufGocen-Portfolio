@@ -62,7 +62,7 @@ export function Projects() {
           {primary.map((project) => (
             <article
               key={project.id}
-              className={`project-card ${showWebPair ? 'project-pair-card' : project.additional ? 'project-compact project-mobile-extra' : project.featured ? 'project-featured' : 'project-compact'} project-theme-${project.visual}`}
+              className={`project-card ${showWebPair ? (project.featured ? 'project-featured' : 'project-pair-card') : project.additional ? 'project-compact project-mobile-extra' : project.featured ? 'project-featured' : 'project-compact'} project-theme-${project.visual}`}
             >
               <div className="project-card-copy">
                 <div className="project-category">
