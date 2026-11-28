@@ -98,7 +98,7 @@ export function Projects() {
                       ↗
                     </span>
                   </button>
-                  {project.demoUrl && (
+                  {project.demoUrl && project.visual !== 'assistant' && (
                     <a href={project.demoUrl} target="_blank" rel="noreferrer">
                       {t('Canlı proje')}{' '}
                       <span className="project-link-arrow" aria-hidden="true">
