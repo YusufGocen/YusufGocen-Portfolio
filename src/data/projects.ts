@@ -143,16 +143,12 @@ export const projects: Project[] = [
     description:
       'Projelerimi, deneyimlerimi ve teknik yetkinliklerimi doğal bir sohbetle tanıtan, portföyüme entegre yapay zekâ asistanı.',
     detailedDescription:
-      'Projelerim, deneyimlerim, eğitimim ve teknik yetkinliklerim hakkında doğal dilde soruları yanıtlayan bir yapay zekâ portföy asistanı geliştirdim. React ve TypeScript arayüzü, katmanlı Python/FastAPI backend üzerinden Groq dil modeline bağlanır. RAG akışı, soruyla ilgili portföy kayıtlarını bulup modele bağlam olarak iletir. Uygulama bağımsız bir web sitesi olarak çalışırken aynı sohbet altyapısı, bu portföyün sağ alt köşesinden açılan gömülü sohbet botunda da kullanılır.',
+      'React ve TypeScript arayüzünü Python/FastAPI ve Groq ile birleştiren yapay zekâ portföy asistanı. Bağımsız web uygulaması olarak ve bu sitenin sağ altındaki sohbet botunda kullanılır.',
     features: [
-      'Çok dilli MiniLM ve ONNX Runtime ile 384 boyutlu embedding üretimi; PostgreSQL/pgvector üzerinde anlamsal arama.',
-      'Groq üzerinden GPT-OSS 120B ile ilgili kaynak kayıtlarına ve sohbet geçmişine dayalı yanıt üretimi.',
-      'SSE ile yanıtların gerçek zamanlı aktarılması, Türkçe ve İngilizce sohbet desteği.',
-      'Neon PostgreSQL üzerinde konuşmaların, mesajların, geri bildirimlerin ve RAG bilgi kayıtlarının saklanması.',
-      'FastAPI içinde API, servis, repository, model ve şema katmanları; Pydantic doğrulaması ve Alembic migration yönetimi.',
-      'Portföye iframe üzerinden entegre edilen sohbet botu: otomatik karşılama, site diliyle senkronizasyon, küçültme ve yeni sohbet akışı.',
-      'Sohbet içindeki iletişim formundan SMTP ile e-posta gönderimi; istek sınırlandırması ve kaynak odaklı yanıt kuralları.',
-      'Docker Compose ile frontend, backend ve veritabanının birlikte çalıştırılması; GitHub Actions ve Vercel dağıtımı.',
+      'Türkçe ve İngilizce sohbet, konuşma geçmişi ve gerçek zamanlı yanıt akışı.',
+      'MiniLM ve pgvector ile portföy bilgilerinde anlamsal arama ve kaynak destekli yanıtlar.',
+      'Neon PostgreSQL ile sohbet ve bilgi kayıtları; sohbet içinden e-posta iletişim formu.',
+      'Docker Compose ile frontend, backend ve veritabanını birlikte çalıştırma.',
     ],
     technologies: [
       'React',
@@ -170,7 +166,7 @@ export const projects: Project[] = [
     demoUrl: 'https://ai-yusuf-assistant.vercel.app/',
     screenshots: [
       {
-        src: '/images/projects/ai-assistant/home.png',
+        src: '/images/projects/ai-assistant/home-detail.png',
         label: 'AI asistan ana ekranı',
       },
       {

@@ -244,4 +244,14 @@ export const english: Record<string, string> = {
     'Docker Compose runs the frontend, backend and database together, with GitHub Actions and Vercel deployment.',
   'AI asistan ana ekranı': 'AI assistant home screen',
   'Portföyde sohbet botu entegrasyonu': 'Chatbot integration in the portfolio',
+  'React ve TypeScript arayüzünü Python/FastAPI ve Groq ile birleştiren yapay zekâ portföy asistanı. Bağımsız web uygulaması olarak ve bu sitenin sağ altındaki sohbet botunda kullanılır.':
+    'An AI portfolio assistant combining a React/TypeScript interface with Python/FastAPI and Groq. Available as a standalone web app and the chatbot in the bottom-right corner of this site.',
+  'Türkçe ve İngilizce sohbet, konuşma geçmişi ve gerçek zamanlı yanıt akışı.':
+    'Turkish and English chat, conversation history and real-time response streaming.',
+  'MiniLM ve pgvector ile portföy bilgilerinde anlamsal arama ve kaynak destekli yanıtlar.':
+    'MiniLM and pgvector provide semantic portfolio search and source-grounded answers.',
+  'Neon PostgreSQL ile sohbet ve bilgi kayıtları; sohbet içinden e-posta iletişim formu.':
+    'Neon PostgreSQL stores chat and knowledge records; an in-chat form sends email.',
+  'Docker Compose ile frontend, backend ve veritabanını birlikte çalıştırma.':
+    'Docker Compose runs the frontend, backend and database together.',
 };

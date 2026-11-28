@@ -75,7 +75,7 @@ export function ProjectDialog({
   return (
     <dialog
       ref={dialog}
-      className={`project-dialog ${['bist30', 'automotive', 'fateful-moment'].includes(project.id) ? 'project-dialog-condensed' : ''}`}
+      className={`project-dialog ${project.visual === 'assistant' ? 'project-dialog-assistant' : ''} ${['bist30', 'automotive', 'fateful-moment', 'ai-portfolio-assistant'].includes(project.id) ? 'project-dialog-condensed' : ''}`}
       aria-labelledby="project-dialog-title"
       onCancel={(event) => {
         event.preventDefault();

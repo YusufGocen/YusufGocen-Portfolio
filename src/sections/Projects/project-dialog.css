@@ -544,3 +544,22 @@
 .dialog-external-links .project-link-arrow {
   vertical-align: middle;
 }
+
+/* AI detaylarında kısa metin ve geniş uygulama önizlemesi. */
+@media (min-width: 761px) {
+  .project-dialog-assistant .project-dialog-layout {
+    grid-template-columns: 56% 44%;
+    min-height: 540px;
+  }
+  .project-dialog-assistant .project-dialog-gallery {
+    padding: 20px;
+  }
+  .project-dialog-assistant .dialog-image-stage {
+    min-height: 280px;
+    padding-block: 16px;
+  }
+  .project-dialog-assistant .dialog-project-image {
+    width: 100%;
+    max-height: min(430px, 62dvh);
+  }
+}
