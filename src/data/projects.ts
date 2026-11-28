@@ -119,23 +119,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 'task-management',
-    githubUrl: 'https://github.com/YusufGocen/TaskManagement',
-    title: 'Task Management',
-    category: 'Mobil',
-    description: 'Kanban panoları ve sürükle-bırak ile görev takibi.',
-    detailedDescription:
-      'React Native ile geliştirdiğim Kanban tabanlı görev yönetimi uygulaması. Kullanıcılar görevlerini panolar üzerinde düzenleyebilir, durumlarını takip edebilir ve sürükle-bırak etkileşimiyle görev akışını yönetebilir.',
-    features: [
-      'Görev ve panolarda oluşturma, görüntüleme, güncelleme ve silme işlemleri.',
-      'Akıcı sürükle-bırak etkileşimiyle görevlerin düzenlenmesi.',
-      'AsyncStorage ile uygulama verilerinin cihazda saklanması.',
-    ],
-    technologies: ['React Native', 'TypeScript', 'Expo', 'iOS', 'Android'],
-    visual: 'tasks',
-    mobileMontage: `${import.meta.env.BASE_URL}images/projects/task-management/screens.png`,
-  },
-  {
     id: 'ai-portfolio-assistant',
     title: 'AI Portfolio Assistant',
     category: 'Full-stack',
@@ -182,6 +165,23 @@ export const projects: Project[] = [
         label: 'İngilizce sohbet örneği',
       },
     ],
+  },
+  {
+    id: 'task-management',
+    githubUrl: 'https://github.com/YusufGocen/TaskManagement',
+    title: 'Task Management',
+    category: 'Mobil',
+    description: 'Kanban panoları ve sürükle-bırak ile görev takibi.',
+    detailedDescription:
+      'React Native ile geliştirdiğim Kanban tabanlı görev yönetimi uygulaması. Kullanıcılar görevlerini panolar üzerinde düzenleyebilir, durumlarını takip edebilir ve sürükle-bırak etkileşimiyle görev akışını yönetebilir.',
+    features: [
+      'Görev ve panolarda oluşturma, görüntüleme, güncelleme ve silme işlemleri.',
+      'Akıcı sürükle-bırak etkileşimiyle görevlerin düzenlenmesi.',
+      'AsyncStorage ile uygulama verilerinin cihazda saklanması.',
+    ],
+    technologies: ['React Native', 'TypeScript', 'Expo', 'iOS', 'Android'],
+    visual: 'tasks',
+    mobileMontage: `${import.meta.env.BASE_URL}images/projects/task-management/screens.png`,
   },
   {
     id: 'bist30',
