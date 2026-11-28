@@ -173,6 +173,14 @@ export const projects: Project[] = [
         src: '/images/projects/ai-assistant/widget.png',
         label: 'Portföyde sohbet botu entegrasyonu',
       },
+      {
+        src: '/images/projects/ai-assistant/chat-tr.png',
+        label: 'Türkçe sohbet örneği',
+      },
+      {
+        src: '/images/projects/ai-assistant/chat-en.png',
+        label: 'İngilizce sohbet örneği',
+      },
     ],
   },
   {

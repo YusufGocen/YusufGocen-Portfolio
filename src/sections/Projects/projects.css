@@ -1651,11 +1651,11 @@
   background: #f0fffa26;
 }
 
-/* Ana görünümde Task Management'ın kompakt kart yuvasını kullanır. */
+/* Bayi kartıyla aynı görsel anlatım: metin üstte, katmanlı ekranlar altta. */
 .project-card.project-theme-assistant {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  align-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
   gap: 18px;
   padding: 24px 22px;
   min-width: 0;
@@ -1673,53 +1673,58 @@
 }
 .project-theme-assistant p {
   font-size: 14px;
-  line-height: 1.55;
+  line-height: 1.5;
 }
 .project-theme-assistant .project-category {
   color: #326bb4;
 }
-.assistant-project-preview {
-  display: block;
-  min-width: 0;
-  border: 1px solid #b8d7f6;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 12px 28px #1d55951f;
-}
-.assistant-project-preview img {
-  display: block;
+.assistant-project-showcase {
+  margin: 0;
   width: 100%;
-  height: auto;
+}
+.assistant-project-stack {
+  aspect-ratio: 1.55;
+}
+.assistant-project-stack .screenshot-layer-0 {
+  width: 84%;
+}
+.assistant-project-stack .screenshot-layer-1,
+.assistant-project-stack .screenshot-layer-2 {
+  width: 70%;
 }
 .project-theme-assistant .project-card-footer {
-  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-  margin: 0;
+  margin-top: auto;
 }
 .project-theme-assistant .project-technologies {
   max-width: none;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  gap: 5px;
 }
 .project-theme-assistant .project-technologies li {
   border: 1px solid #81aecd60;
   border-radius: 24px;
-  padding: 5px 10px;
+  padding: 5px 8px;
   font-size: 11px;
 }
 .project-theme-assistant.project-compact .project-technologies li::after {
   content: none;
 }
 .project-theme-assistant .project-links {
-  flex-wrap: wrap;
-  gap: 16px;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 12px;
   margin-left: auto;
+  font-size: 11px;
 }
-/* Web ve Full-stack filtrelerinde diğer kartlarla aynı genişlikte. */
+.project-theme-assistant .project-inspect {
+  font-size: 12px;
+  gap: 7px;
+}
 .web-project-pair .project-theme-assistant {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
   padding: 28px;
   gap: 24px;
 }
@@ -1729,21 +1734,13 @@
 .web-project-pair .project-theme-assistant p {
   font-size: 16px;
 }
-.web-project-pair .assistant-project-preview {
-  margin-block: auto;
-}
-@media (max-width: 1100px) {
-  .project-card.project-theme-assistant:not(.project-pair-card) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
 @media (max-width: 760px) {
   .project-card.project-theme-assistant {
-    grid-template-columns: minmax(0, 1fr);
     padding: 24px 20px;
   }
   .project-theme-assistant .project-links {
     margin-left: 0;
+    flex-wrap: wrap;
   }
 }
 
@@ -1762,4 +1759,34 @@
 .project-theme-assistant.project-compact .project-card-copy p {
   font-size: 14px;
   line-height: 1.5;
+}
+@media (min-width: 1200px) {
+  .project-theme-assistant .project-card-footer {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 8px;
+  }
+  .project-theme-assistant .project-technologies li {
+    padding-inline: 6px;
+    font-size: 10px;
+  }
+  .project-theme-assistant .project-links {
+    justify-self: end;
+    gap: 8px;
+    font-size: 10px;
+  }
+  .project-theme-assistant .project-inspect {
+    font-size: 11px;
+    gap: 4px;
+  }
+}
+.projects-grid:not(.is-filtered) .project-theme-focus .real-project-phone {
+  max-height: 100%;
+  height: 100%;
+  width: auto;
+  aspect-ratio: 0.48;
+}
+.projects-grid:not(.is-filtered) .project-theme-focus .real-project-phone img {
+  height: 100%;
+  object-fit: cover;
 }

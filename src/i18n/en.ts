@@ -254,4 +254,6 @@ export const english: Record<string, string> = {
     'Neon PostgreSQL stores chat and knowledge records; an in-chat form sends email.',
   'Docker Compose ile frontend, backend ve veritabanını birlikte çalıştırma.':
     'Docker Compose runs the frontend, backend and database together.',
+  'Türkçe sohbet örneği': 'Turkish conversation example',
+  'İngilizce sohbet örneği': 'English conversation example',
 };

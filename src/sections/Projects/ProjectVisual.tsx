@@ -79,17 +79,30 @@ function Phone({
 export function ProjectVisual({ project }: { project: Project }) {
   const { t } = useLanguage();
   if (project.visual === 'assistant' && project.screenshots?.length) {
-    const shot = project.screenshots[0];
+    const shots = [
+      project.screenshots[0],
+      ...project.screenshots.filter((shot) =>
+        /chat-(tr|en)\.png$/.test(shot.src),
+      ),
+    ];
     return (
-      <a
-        className="assistant-project-preview"
-        href={shot.src}
-        target="_blank"
-        rel="noreferrer"
-        aria-label={`${t(project.title)} — ${t(shot.label)} ${t('görselini büyüt')}`}
-      >
-        <img src={shot.src} alt={t(shot.label)} loading="lazy" />
-      </a>
+      <div className="project-screenshot-showcase assistant-project-showcase">
+        <div className="screenshot-stack assistant-project-stack">
+          <div className="dashboard-orbit" aria-hidden="true" />
+          {shots.map((shot, index) => (
+            <a
+              className={`screenshot-layer screenshot-layer-${index}`}
+              href={shot.src}
+              target="_blank"
+              rel="noreferrer"
+              key={shot.src}
+              aria-label={`${t(project.title)} — ${t(shot.label)} ${t('görselini büyüt')}`}
+            >
+              <img src={shot.src} alt={t(shot.label)} loading="lazy" />
+            </a>
+          ))}
+        </div>
+      </div>
     );
   }
   if (

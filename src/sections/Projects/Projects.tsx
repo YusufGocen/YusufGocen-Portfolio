@@ -79,7 +79,7 @@ export function Projects() {
                   aria-label={t('Kullanılan teknolojiler')}
                 >
                   {(project.visual === 'assistant'
-                    ? ['React', 'FastAPI', 'Groq']
+                    ? ['React', 'Python', 'FastAPI']
                     : filter === 'Tümü' && project.category === 'Mobil'
                       ? ['React Native', 'TypeScript']
                       : project.technologies
