@@ -1852,3 +1852,12 @@
     grid-template-rows: auto;
   }
 }
+/* Büyük monitörde telefonlar kartın genişliğiyle birlikte ölçeklenir. */
+@media (min-width: 1800px) {
+  .projects-grid:not(.is-filtered) .project-theme-focus .real-mobile-visual {
+    height: clamp(300px, 16vw, 400px);
+  }
+  .projects-grid:not(.is-filtered) .project-theme-focus .real-project-phone {
+    max-width: 46%;
+  }
+}
