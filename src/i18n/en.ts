@@ -222,4 +222,26 @@ export const english: Record<string, string> = {
   Durum: 'Status',
   Tamamlandı: 'Completed',
   '2024 · Otomatik': '2024 · Automatic',
+  'Portföy bilgilerimi RAG ile yorumlayan, gerçek zamanlı yanıt veren ve bu siteye sohbet botu olarak entegre ettiğim yapay zekâ destekli full-stack uygulama.':
+    'An AI-powered full-stack application that uses RAG to answer questions about my portfolio, streams responses in real time, and integrates into this site as a chatbot.',
+  'Projelerim, deneyimlerim, eğitimim ve teknik yetkinliklerim hakkında doğal dilde soruları yanıtlayan bir yapay zekâ portföy asistanı geliştirdim. React ve TypeScript arayüzü, katmanlı Python/FastAPI backend üzerinden Groq dil modeline bağlanır. RAG akışı, soruyla ilgili portföy kayıtlarını bulup modele bağlam olarak iletir. Uygulama bağımsız bir web sitesi olarak çalışırken aynı sohbet altyapısı, bu portföyün sağ alt köşesinden açılan gömülü sohbet botunda da kullanılır.':
+    'I built an AI portfolio assistant that answers natural-language questions about my projects, experience, education and technical skills. The React and TypeScript interface connects to a Groq language model through a layered Python/FastAPI backend. Its RAG pipeline retrieves relevant portfolio records and supplies them as context to the model. The application runs as a standalone website, while the same chat infrastructure powers the embedded chatbot in the bottom-right corner of this portfolio.',
+  'Çok dilli MiniLM ve ONNX Runtime ile 384 boyutlu embedding üretimi; PostgreSQL/pgvector üzerinde anlamsal arama.':
+    'Multilingual MiniLM and ONNX Runtime generate 384-dimensional embeddings for semantic search in PostgreSQL/pgvector.',
+  'Groq üzerinden GPT-OSS 120B ile ilgili kaynak kayıtlarına ve sohbet geçmişine dayalı yanıt üretimi.':
+    'GPT-OSS 120B via Groq generates answers grounded in relevant source records and conversation history.',
+  'SSE ile yanıtların gerçek zamanlı aktarılması, Türkçe ve İngilizce sohbet desteği.':
+    'Real-time response streaming through SSE, with Turkish and English chat support.',
+  'Neon PostgreSQL üzerinde konuşmaların, mesajların, geri bildirimlerin ve RAG bilgi kayıtlarının saklanması.':
+    'Neon PostgreSQL stores conversations, messages, feedback and RAG knowledge records.',
+  'FastAPI içinde API, servis, repository, model ve şema katmanları; Pydantic doğrulaması ve Alembic migration yönetimi.':
+    'FastAPI API, service, repository, model and schema layers, with Pydantic validation and Alembic migrations.',
+  'Portföye iframe üzerinden entegre edilen sohbet botu: otomatik karşılama, site diliyle senkronizasyon, küçültme ve yeni sohbet akışı.':
+    'An iframe chatbot integrated into the portfolio: automatic greeting, site-language synchronization, minimize and new-chat flows.',
+  'Sohbet içindeki iletişim formundan SMTP ile e-posta gönderimi; istek sınırlandırması ve kaynak odaklı yanıt kuralları.':
+    'SMTP email delivery from the in-chat contact form, with rate limiting and source-grounded response rules.',
+  'Docker Compose ile frontend, backend ve veritabanının birlikte çalıştırılması; GitHub Actions ve Vercel dağıtımı.':
+    'Docker Compose runs the frontend, backend and database together, with GitHub Actions and Vercel deployment.',
+  'AI asistan ana ekranı': 'AI assistant home screen',
+  'Portföyde sohbet botu entegrasyonu': 'Chatbot integration in the portfolio',
 };

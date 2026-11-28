@@ -1,6 +1,6 @@
 import { useLanguage } from '../../i18n/Language';
 import { useEffect, useRef, useState } from 'react';
-import type { Project } from '../../data/projects';
+import { projects, type Project } from '../../data/projects';
 import { ProjectVisual } from './ProjectVisual';
 import './project-dialog.css';
 interface GallerySlide {
@@ -22,8 +22,12 @@ export function ProjectDialog({
   const screenshots =
     project.id === 'automotive' && project.screenshots
       ? [
-          ...project.screenshots.filter((shot) => shot.src.endsWith('/login.png')),
-          ...project.screenshots.filter((shot) => !shot.src.endsWith('/login.png')),
+          ...project.screenshots.filter((shot) =>
+            shot.src.endsWith('/login.png'),
+          ),
+          ...project.screenshots.filter(
+            (shot) => !shot.src.endsWith('/login.png'),
+          ),
         ]
       : project.screenshots;
   const slides: GallerySlide[] =
@@ -253,14 +257,5 @@ export function ProjectDialog({
   );
 }
 function projectsIndex(project: Project) {
-  return (
-    [
-      'automotive',
-      'pawsfocus',
-      'task-management',
-      'bist30',
-      'fateful-moment',
-      'weather',
-    ].indexOf(project.id) + 1
-  );
+  return projects.findIndex((item) => item.id === project.id) + 1;
 }

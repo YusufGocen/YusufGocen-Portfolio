@@ -78,6 +78,20 @@ function Phone({
 
 export function ProjectVisual({ project }: { project: Project }) {
   const { t } = useLanguage();
+  if (project.visual === 'assistant' && project.screenshots?.length) {
+    const shot = project.screenshots[0];
+    return (
+      <a
+        className="assistant-project-preview"
+        href={shot.src}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={`${t(project.title)} — ${t(shot.label)} ${t('görselini büyüt')}`}
+      >
+        <img src={shot.src} alt={t(shot.label)} loading="lazy" />
+      </a>
+    );
+  }
   if (
     (project.visual === 'fateful' || project.visual === 'weather') &&
     project.image

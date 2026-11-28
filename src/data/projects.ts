@@ -9,7 +9,14 @@ export interface Project {
   detailedDescription?: string;
   features?: string[];
   technologies: string[];
-  visual: 'dashboard' | 'focus' | 'tasks' | 'forecast' | 'fateful' | 'weather';
+  visual:
+    | 'dashboard'
+    | 'focus'
+    | 'tasks'
+    | 'forecast'
+    | 'fateful'
+    | 'weather'
+    | 'assistant';
   image?: string;
   mobileMontage?: string;
   mobileScreens?: { src: string; label: string }[];
@@ -127,6 +134,50 @@ export const projects: Project[] = [
     technologies: ['React Native', 'TypeScript', 'Expo', 'iOS', 'Android'],
     visual: 'tasks',
     mobileMontage: `${import.meta.env.BASE_URL}images/projects/task-management/screens.png`,
+  },
+  {
+    id: 'ai-portfolio-assistant',
+    title: 'AI Portfolio Assistant',
+    category: 'Full-stack',
+    categories: ['Web', 'Full-stack'],
+    description:
+      'Portföy bilgilerimi RAG ile yorumlayan, gerçek zamanlı yanıt veren ve bu siteye sohbet botu olarak entegre ettiğim yapay zekâ destekli full-stack uygulama.',
+    detailedDescription:
+      'Projelerim, deneyimlerim, eğitimim ve teknik yetkinliklerim hakkında doğal dilde soruları yanıtlayan bir yapay zekâ portföy asistanı geliştirdim. React ve TypeScript arayüzü, katmanlı Python/FastAPI backend üzerinden Groq dil modeline bağlanır. RAG akışı, soruyla ilgili portföy kayıtlarını bulup modele bağlam olarak iletir. Uygulama bağımsız bir web sitesi olarak çalışırken aynı sohbet altyapısı, bu portföyün sağ alt köşesinden açılan gömülü sohbet botunda da kullanılır.',
+    features: [
+      'Çok dilli MiniLM ve ONNX Runtime ile 384 boyutlu embedding üretimi; PostgreSQL/pgvector üzerinde anlamsal arama.',
+      'Groq üzerinden GPT-OSS 120B ile ilgili kaynak kayıtlarına ve sohbet geçmişine dayalı yanıt üretimi.',
+      'SSE ile yanıtların gerçek zamanlı aktarılması, Türkçe ve İngilizce sohbet desteği.',
+      'Neon PostgreSQL üzerinde konuşmaların, mesajların, geri bildirimlerin ve RAG bilgi kayıtlarının saklanması.',
+      'FastAPI içinde API, servis, repository, model ve şema katmanları; Pydantic doğrulaması ve Alembic migration yönetimi.',
+      'Portföye iframe üzerinden entegre edilen sohbet botu: otomatik karşılama, site diliyle senkronizasyon, küçültme ve yeni sohbet akışı.',
+      'Sohbet içindeki iletişim formundan SMTP ile e-posta gönderimi; istek sınırlandırması ve kaynak odaklı yanıt kuralları.',
+      'Docker Compose ile frontend, backend ve veritabanının birlikte çalıştırılması; GitHub Actions ve Vercel dağıtımı.',
+    ],
+    technologies: [
+      'React',
+      'TypeScript',
+      'Python',
+      'FastAPI',
+      'Groq',
+      'RAG',
+      'PostgreSQL',
+      'pgvector',
+      'Docker',
+    ],
+    visual: 'assistant',
+    githubUrl: 'https://github.com/YusufGocen/AI-Portfolio-Assistant',
+    demoUrl: 'https://ai-yusuf-assistant.vercel.app/',
+    screenshots: [
+      {
+        src: '/images/projects/ai-assistant/home.png',
+        label: 'AI asistan ana ekranı',
+      },
+      {
+        src: '/images/projects/ai-assistant/widget.png',
+        label: 'Portföyde sohbet botu entegrasyonu',
+      },
+    ],
   },
   {
     id: 'bist30',

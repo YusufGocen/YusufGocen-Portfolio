@@ -96,7 +96,7 @@ export function Projects() {
                   </button>
                   {project.demoUrl && (
                     <a href={project.demoUrl} target="_blank" rel="noreferrer">
-                      {t('Projeyi incele')}{' '}
+                      {t('Canlı proje')}{' '}
                       <span className="project-link-arrow" aria-hidden="true">
                         ↗
                       </span>
