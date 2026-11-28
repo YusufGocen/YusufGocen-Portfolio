@@ -1745,10 +1745,6 @@
 }
 
 /* Telefon önizlemeleri alt bağlantıların üzerine taşmaz. */
-.projects-grid:not(.is-filtered) .project-theme-focus .real-mobile-visual {
-  height: calc(100% - 88px);
-  top: 8px;
-}
 .projects-grid:not(.is-filtered) .project-theme-focus .project-card-footer {
   position: relative;
   z-index: 4;
@@ -1780,13 +1776,41 @@
     gap: 4px;
   }
 }
-.projects-grid:not(.is-filtered) .project-theme-focus .real-project-phone {
-  max-height: 100%;
-  height: 100%;
+/* Telefonlar içerik satırında, bağlantılar ayrı alt satırda yer alır. */
+.project-card.project-theme-focus {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  gap: 18px 12px;
+}
+.project-theme-focus .project-card-copy {
+  width: 100%;
+}
+.projects-grid .project-theme-focus .real-mobile-visual {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: clamp(190px, 19vw, 300px);
+  grid-column: 2;
+  grid-row: 1;
+}
+.projects-grid .project-theme-focus .real-project-phone {
+  height: 85%;
+  max-height: 85%;
   width: auto;
   aspect-ratio: 0.48;
 }
-.projects-grid:not(.is-filtered) .project-theme-focus .real-project-phone img {
-  height: 100%;
-  object-fit: cover;
+.project-theme-focus .project-card-footer {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin-top: 0;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.project-theme-focus .project-card-footer .project-technologies {
+  max-width: none;
+}
+.project-theme-focus .project-card-footer .project-links {
+  margin-left: auto;
 }
