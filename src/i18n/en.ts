@@ -222,8 +222,8 @@ export const english: Record<string, string> = {
   Durum: 'Status',
   Tamamlandı: 'Completed',
   '2024 · Otomatik': '2024 · Automatic',
-  'Portföy bilgilerimi RAG ile yorumlayan, gerçek zamanlı yanıt veren ve bu siteye sohbet botu olarak entegre ettiğim yapay zekâ destekli full-stack uygulama.':
-    'An AI-powered full-stack application that uses RAG to answer questions about my portfolio, streams responses in real time, and integrates into this site as a chatbot.',
+  'Projelerimi, deneyimlerimi ve teknik yetkinliklerimi doğal bir sohbetle tanıtan, portföyüme entegre yapay zekâ asistanı.':
+    'An AI assistant integrated into my portfolio, introducing my projects, experience and technical skills through natural conversation.',
   'Projelerim, deneyimlerim, eğitimim ve teknik yetkinliklerim hakkında doğal dilde soruları yanıtlayan bir yapay zekâ portföy asistanı geliştirdim. React ve TypeScript arayüzü, katmanlı Python/FastAPI backend üzerinden Groq dil modeline bağlanır. RAG akışı, soruyla ilgili portföy kayıtlarını bulup modele bağlam olarak iletir. Uygulama bağımsız bir web sitesi olarak çalışırken aynı sohbet altyapısı, bu portföyün sağ alt köşesinden açılan gömülü sohbet botunda da kullanılır.':
     'I built an AI portfolio assistant that answers natural-language questions about my projects, experience, education and technical skills. The React and TypeScript interface connects to a Groq language model through a layered Python/FastAPI backend. Its RAG pipeline retrieves relevant portfolio records and supplies them as context to the model. The application runs as a standalone website, while the same chat infrastructure powers the embedded chatbot in the bottom-right corner of this portfolio.',
   'Çok dilli MiniLM ve ONNX Runtime ile 384 boyutlu embedding üretimi; PostgreSQL/pgvector üzerinde anlamsal arama.':

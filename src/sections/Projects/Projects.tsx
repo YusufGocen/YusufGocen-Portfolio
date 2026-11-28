@@ -20,7 +20,9 @@ export function Projects() {
   );
   const showWebPair = filter === 'Web' || filter === 'Full-stack';
   const primary = visible.filter(
-    (project) => showWebPair || filter === 'Mobil' || !project.additional,
+    (project) =>
+      (showWebPair || filter === 'Mobil' || !project.additional) &&
+      !(filter === 'Tümü' && project.id === 'task-management'),
   );
   const additional = visible.filter(
     (project) => filter === 'Tümü' && project.additional,
@@ -76,9 +78,11 @@ export function Projects() {
                   className="project-technologies"
                   aria-label={t('Kullanılan teknolojiler')}
                 >
-                  {(filter === 'Tümü' && project.category === 'Mobil'
-                    ? ['React Native', 'TypeScript']
-                    : project.technologies
+                  {(project.visual === 'assistant'
+                    ? ['React', 'FastAPI', 'Groq']
+                    : filter === 'Tümü' && project.category === 'Mobil'
+                      ? ['React Native', 'TypeScript']
+                      : project.technologies
                   ).map((technology) => (
                     <li key={technology}>{technology}</li>
                   ))}

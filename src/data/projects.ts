@@ -141,7 +141,7 @@ export const projects: Project[] = [
     category: 'Full-stack',
     categories: ['Web', 'Full-stack'],
     description:
-      'Portföy bilgilerimi RAG ile yorumlayan, gerçek zamanlı yanıt veren ve bu siteye sohbet botu olarak entegre ettiğim yapay zekâ destekli full-stack uygulama.',
+      'Projelerimi, deneyimlerimi ve teknik yetkinliklerimi doğal bir sohbetle tanıtan, portföyüme entegre yapay zekâ asistanı.',
     detailedDescription:
       'Projelerim, deneyimlerim, eğitimim ve teknik yetkinliklerim hakkında doğal dilde soruları yanıtlayan bir yapay zekâ portföy asistanı geliştirdim. React ve TypeScript arayüzü, katmanlı Python/FastAPI backend üzerinden Groq dil modeline bağlanır. RAG akışı, soruyla ilgili portföy kayıtlarını bulup modele bağlam olarak iletir. Uygulama bağımsız bir web sitesi olarak çalışırken aynı sohbet altyapısı, bu portföyün sağ alt köşesinden açılan gömülü sohbet botunda da kullanılır.',
     features: [
