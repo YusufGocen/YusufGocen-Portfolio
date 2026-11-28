@@ -1895,8 +1895,34 @@
 .web-project-pair .project-pair-card p {
   font-size: clamp(14px, 1.15vw, 18px);
 }
+.web-project-pair .project-theme-forecast .screenshot-stack {
+  aspect-ratio: 1.9;
+}
 .web-project-pair .project-theme-forecast .project-card-footer {
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+.web-project-pair .project-theme-forecast .project-technologies {
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+.web-project-pair .project-theme-forecast .project-technologies li {
+  font-size: 9px;
+  padding: 5px;
+}
+.web-project-pair .project-theme-forecast .project-links {
+  gap: 8px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+.web-project-pair .project-theme-forecast .project-inspect {
+  font-size: 11px;
+  gap: 4px;
+}
+@media (max-width: 540px) {
+  .web-project-pair .project-theme-forecast .project-card-footer {
+    flex-wrap: wrap;
+  }
 }
 @media (max-width: 760px) {
   .web-project-pair {
