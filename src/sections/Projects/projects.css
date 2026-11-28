@@ -1781,7 +1781,8 @@
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   grid-template-rows: 1fr auto;
-  align-items: center;
+  align-items: start;
+  align-self: start;
   gap: 18px 12px;
 }
 .project-theme-focus .project-card-copy {
@@ -1791,13 +1792,13 @@
   position: relative;
   inset: auto;
   width: 100%;
-  height: clamp(190px, 19vw, 300px);
+  height: clamp(220px, 22vw, 360px);
   grid-column: 2;
   grid-row: 1;
 }
 .projects-grid .project-theme-focus .real-project-phone {
-  height: 85%;
-  max-height: 85%;
+  height: 92%;
+  max-height: 92%;
   width: auto;
   aspect-ratio: 0.48;
 }
@@ -1813,4 +1814,9 @@
 }
 .project-theme-focus .project-card-footer .project-links {
   margin-left: auto;
+}
+
+/* Soldaki bayi kartı sağ sütunun yüksekliğine gereksiz yere esnemez. */
+.projects-grid:not(.is-filtered) > .project-featured {
+  align-self: start;
 }
