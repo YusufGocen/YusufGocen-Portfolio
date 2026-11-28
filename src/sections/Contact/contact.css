@@ -9,11 +9,11 @@
     #040d1e 100%
   );
   color: #edf5ff;
-  padding: var(--section-padding) var(--space) 0;
+  padding: 80px var(--space) 0;
   scroll-margin-top: 0;
 }
 .contact-inner {
-  max-width: var(--content-width);
+  max-width: 1600px;
   margin: auto;
 }
 .contact-section .eyebrow {
@@ -23,10 +23,7 @@
 }
 .contact-columns {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.5fr) minmax(
-      0,
-      1fr
-    ) minmax(100px, 0.55fr);
+  grid-template-columns: 1.25fr 1.5fr 1fr 0.55fr;
   gap: 0;
 }
 .contact-column {
@@ -140,7 +137,7 @@
 }
 @media (max-width: 760px) {
   .contact-section {
-    padding-top: var(--section-padding);
+    padding-top: 52px;
   }
   .contact-columns {
     grid-template-columns: 1fr 1fr;

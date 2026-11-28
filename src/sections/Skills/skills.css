@@ -1,9 +1,6 @@
 .skills-section {
   position: relative;
-  padding: var(--section-padding) var(--space);
-  min-height: 100svh;
-  display: grid;
-  align-items: center;
+  padding: 90px var(--space) 64px;
   background:
     radial-gradient(ellipse at 85% 12%, #a9d0fb88, transparent 52%),
     linear-gradient(140deg, #e9f3ff 0%, #d2e6fc 48%, #e5f1ff 100%);
@@ -35,22 +32,21 @@
 .skills-inner {
   position: relative;
   z-index: 1;
-  width: 100%;
-  max-width: var(--content-width);
+  max-width: 1600px;
   margin: auto;
   display: grid;
-  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.5fr);
+  grid-template-columns: 0.7fr 1.5fr;
   align-items: center;
   gap: clamp(32px, 5vw, 80px);
-  padding-bottom: 0;
-  border-bottom: 0;
+  padding-bottom: 64px;
+  border-bottom: 1px solid #72aaf266;
 }
 .skills-intro .eyebrow {
   color: #3c62a5;
   margin: 0 0 24px;
 }
 .skills-intro h2 {
-  font-size: var(--section-title);
+  font-size: clamp(44px, 5vw, 76px);
   line-height: 1.06;
   letter-spacing: -0.055em;
   margin: 0 0 28px;
@@ -60,9 +56,9 @@
 }
 .skills-subtitle {
   color: #5877ac;
-  font-size: var(--section-body);
+  font-size: clamp(17px, 1.6vw, 23px);
   line-height: 1.55;
-  max-width: 360px;
+  max-width: 290px;
   margin: 0;
 }
 .skills-accent {
@@ -75,14 +71,10 @@
 }
 .skills-cards {
   display: grid;
-  gap: clamp(12px, 1.6svh, 22px);
+  gap: 18px;
 }
 .skills-card {
-  padding: clamp(18px, 2.3svh, 28px) clamp(18px, 2vw, 32px);
-  min-width: 0;
-  min-height: clamp(100px, 14svh, 190px);
-  display: grid;
-  align-content: center;
+  padding: 25px 30px 29px;
   background: linear-gradient(125deg, #ffffff65, #c7e2ff78);
   border: 1.5px solid #ffffffe6;
   border-radius: 24px;
@@ -101,7 +93,7 @@
   justify-content: space-between;
   align-items: center;
   color: #4669ab;
-  margin-bottom: clamp(16px, 2svh, 24px);
+  margin-bottom: 24px;
 }
 .skills-card-heading h3 {
   font-size: 13px;
@@ -117,7 +109,7 @@
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: clamp(16px, 2svh, 24px) clamp(18px, 1.8vw, 30px);
+  gap: 24px 30px;
   padding: 0;
   margin: 0;
 }
@@ -156,20 +148,21 @@
     gap: 20px;
   }
 }
-@media (max-width: 900px) {
+@media (max-width: 760px) {
   .skills-section {
-    min-height: auto;
+    padding-top: 52px;
+    padding-bottom: 32px;
   }
   .skills-inner {
     grid-template-columns: 1fr;
     gap: 32px;
-    padding-bottom: 0;
+    padding-bottom: 40px;
   }
   .skills-intro h2 br {
     display: none;
   }
   .skills-intro h2 {
-    font-size: var(--section-title);
+    font-size: clamp(40px, 9vw, 60px);
   }
   .skills-subtitle {
     max-width: 420px;

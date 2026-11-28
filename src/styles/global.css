@@ -8,11 +8,7 @@
   --ice: #e5edf8;
   --navy: #071224;
   --blue: #2d67b8;
-  --space: clamp(20px, 5vw, 96px);
-  --content-width: 1760px;
-  --section-padding: clamp(40px, 6svh, 88px);
-  --section-title: clamp(40px, 4.5vw, 80px);
-  --section-body: clamp(17px, 1.25vw, 22px);
+  --space: clamp(24px, 5vw, 88px);
 }
 * {
   box-sizing: border-box;
@@ -58,9 +54,88 @@ html {
   }
 }
 
-/* Küçük ekranlarda başlıklar aynı ölçekte kalır, içerik doğal olarak uzar. */
-@media (max-width: 900px) {
+/* Geniş monitörlerde içerik de ekranla birlikte büyür. */
+@media (min-width: 1800px) {
   :root {
-    --section-title: clamp(36px, 5vw, 44px);
+    --space: clamp(88px, 5vw, 160px);
   }
+  .about-inner,
+  .experience-inner,
+  .skills-inner,
+  .projects-inner,
+  .contact-inner {
+    max-width: 2400px;
+  }
+  .about-title {
+    font-size: clamp(88px, 5.4vw, 132px);
+  }
+  .about-art {
+    width: min(90%, 900px);
+  }
+  .about-footer {
+    margin-top: clamp(64px, 5vw, 120px);
+  }
+  .about-copy > p,
+  .skills-subtitle {
+    font-size: clamp(23px, 1.3vw, 30px);
+    max-width: 27em;
+  }
+  .education h3 {
+    font-size: clamp(21px, 1.25vw, 29px);
+  }
+  .education p,
+  .education-meta {
+    font-size: clamp(17px, 1vw, 23px);
+  }
+  .experience-intro h2 {
+    font-size: clamp(68px, 4.5vw, 108px);
+  }
+  .experience-subtitle,
+  .experience-role {
+    font-size: clamp(19px, 1.2vw, 28px);
+  }
+  .experience-heading h3 {
+    font-size: clamp(28px, 1.8vw, 42px);
+  }
+  .experience-period,
+  .experience-location {
+    font-size: clamp(14px, 0.9vw, 20px);
+  }
+  .experience-entry {
+    padding-block: clamp(19px, 1.4vw, 34px);
+  }
+  .experience-orbits {
+    width: min(100%, 30vw);
+    max-height: 660px;
+  }
+  .skills-intro h2 {
+    font-size: clamp(76px, 5vw, 120px);
+  }
+  .skills-technologies li {
+    font-size: clamp(18px, 1.2vw, 28px);
+  }
+  .technology-icon {
+    width: clamp(34px, 2vw, 48px);
+    height: clamp(34px, 2vw, 48px);
+    flex-basis: clamp(34px, 2vw, 48px);
+  }
+  .skills-card {
+    padding: clamp(25px, 1.6vw, 38px);
+  }
+  .projects-heading h2 {
+    font-size: clamp(70px, 4.3vw, 104px);
+  }
+}
+
+/* Dar sütunlarda metin ve etiketler kesilmeden satıra geçer. */
+.experience-heading {
+  flex-wrap: wrap;
+}
+.project-card,
+.about-copy,
+.skills-card {
+  min-width: 0;
+}
+.is-filtered .project-compact .project-technologies {
+  flex-wrap: wrap;
 }
