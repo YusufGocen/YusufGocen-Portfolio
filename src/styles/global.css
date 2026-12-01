@@ -87,27 +87,6 @@ html {
   .education-meta {
     font-size: clamp(17px, 1vw, 23px);
   }
-  .experience-intro h2 {
-    font-size: clamp(68px, 4.5vw, 108px);
-  }
-  .experience-subtitle,
-  .experience-role {
-    font-size: clamp(19px, 1.2vw, 28px);
-  }
-  .experience-heading h3 {
-    font-size: clamp(28px, 1.8vw, 42px);
-  }
-  .experience-period,
-  .experience-location {
-    font-size: clamp(14px, 0.9vw, 20px);
-  }
-  .experience-entry {
-    padding-block: clamp(19px, 1.4vw, 34px);
-  }
-  .experience-orbits {
-    width: min(100%, 30vw);
-    max-height: 660px;
-  }
   .skills-intro h2 {
     font-size: clamp(76px, 5vw, 120px);
   }

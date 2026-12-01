@@ -421,29 +421,6 @@
   opacity: 0;
   pointer-events: none;
 }
-@media (min-width: 1800px) {
-  .experience-company {
-    font-size: clamp(28px, 1.8vw, 42px);
-  }
-  .experience-deck {
-    height: clamp(440px, 24vw, 600px);
-  }
-  .experience-glass-card h3 {
-    font-size: clamp(38px, 2.3vw, 56px);
-  }
-  .experience-card-role {
-    font-size: clamp(19px, 1.2vw, 28px);
-  }
-  .experience-card-description {
-    font-size: clamp(18px, 1.1vw, 25px);
-  }
-  .experience-card-tags li {
-    font-size: clamp(12px, 0.75vw, 18px);
-  }
-  .experience-select {
-    padding-block: clamp(22px, 1.5vw, 36px);
-  }
-}
 @media (max-width: 1100px) {
   .experience-heading {
     flex-direction: column;
@@ -566,5 +543,111 @@
   .experience-deck.is-moving .card-position-front,
   .experience-deck.is-moving .is-returning {
     animation: none;
+  }
+}
+
+/* Desktop sizing follows viewport height as well as width (including OS scaling). */
+@media (min-width: 761px) {
+  .experience-section {
+    padding-top: clamp(24px, 4svh, 48px);
+    padding-bottom: clamp(24px, 4svh, 40px);
+  }
+  .experience-inner {
+    gap: clamp(28px, 4vw, 72px);
+  }
+  .experience-intro h2 {
+    font-size: clamp(40px, min(4.2vw, 7svh), 76px);
+  }
+  .experience-subtitle {
+    font-size: clamp(15px, min(1.2vw, 2svh), 21px);
+  }
+  .experience-list {
+    margin-top: 0;
+  }
+  .experience-entry {
+    padding: 0;
+  }
+  .experience-select {
+    padding: clamp(13px, 2.1svh, 24px) 14px;
+    gap: clamp(18px, 2vw, 32px);
+  }
+  .experience-company {
+    font-size: clamp(20px, min(1.65vw, 2.8svh), 32px);
+  }
+  .experience-role {
+    font-size: clamp(15px, min(1.2vw, 2svh), 21px);
+  }
+  .experience-period,
+  .experience-location {
+    font-size: clamp(12px, min(0.9vw, 1.6svh), 16px);
+  }
+  .experience-deck {
+    height: clamp(360px, 42svh, 460px);
+    margin-top: clamp(44px, 6svh, 66px);
+  }
+  .experience-card-content {
+    padding: clamp(24px, min(2vw, 3svh), 34px);
+  }
+  .experience-glass-card h3 {
+    font-size: clamp(26px, min(2.2vw, 4svh), 40px);
+  }
+  .experience-card-role {
+    font-size: clamp(14px, min(1.15vw, 2svh), 19px);
+  }
+  .experience-card-description {
+    font-size: clamp(14px, min(1.05vw, 1.85svh), 18px);
+    line-height: 1.65;
+    margin-block: 18px;
+  }
+  .experience-card-tags li {
+    font-size: clamp(11px, min(0.75vw, 1.4svh), 14px);
+  }
+  .experience-selection-hint {
+    margin-top: 20px;
+  }
+}
+@media (min-width: 761px) and (max-height: 800px) {
+  .experience-section {
+    padding-block: 24px;
+  }
+  .experience-intro h2 {
+    font-size: 44px;
+  }
+  .experience-deck {
+    height: 345px;
+    margin-top: 44px;
+  }
+  .experience-card-content {
+    padding: 22px;
+  }
+  .experience-card-top {
+    min-height: 24px;
+  }
+  .experience-glass-card h3 {
+    font-size: 27px;
+    margin-top: 14px;
+  }
+  .experience-card-description {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-block: 15px;
+  }
+  .experience-card-tags {
+    padding-top: 10px;
+  }
+  .experience-card-tags li {
+    padding: 5px 8px;
+  }
+  .experience-select {
+    padding-block: 13px;
+  }
+  .experience-company {
+    font-size: 22px;
+  }
+  .experience-role {
+    font-size: 15px;
+  }
+  .experience-selection-hint {
+    margin-top: 16px;
   }
 }
