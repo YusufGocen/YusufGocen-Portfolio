@@ -1,0 +1,289 @@
+/* A shared desktop scale keeps editorial sections proportional across displays. */
+@media (min-width: 761px) {
+  :root {
+    --section-title: clamp(40px, min(4.2vw, 7svh), 84px);
+    --section-body: clamp(16px, min(1.35vw, 2.2svh), 24px);
+    --section-pad: clamp(28px, 4svh, 56px);
+    --section-gap: clamp(28px, 4vw, 72px);
+    --section-width: 2240px;
+  }
+  .about-section,
+  .experience-section,
+  .skills-section,
+  .projects-section {
+    padding-top: var(--section-pad);
+    padding-bottom: var(--section-pad);
+  }
+  .about-inner,
+  .experience-inner,
+  .skills-inner,
+  .projects-inner,
+  .contact-inner {
+    max-width: var(--section-width);
+  }
+  .about-title,
+  .experience-intro h2,
+  .skills-intro h2,
+  .projects-heading h2 {
+    font-size: var(--section-title);
+    line-height: 1.08;
+  }
+  .about-copy > p,
+  .experience-subtitle,
+  .skills-subtitle,
+  .projects-heading p {
+    font-size: var(--section-body);
+    line-height: 1.5;
+  }
+  .about-title {
+    margin-block: 18px 28px;
+  }
+  .about-content {
+    align-items: center;
+  }
+  .about-copy > p {
+    max-width: 29em;
+    margin-block: 0 18px;
+  }
+  .about-art {
+    width: min(90%, 79svh, 800px);
+  }
+  .development-visual {
+    max-height: min(53svh, 600px);
+  }
+  .about-footer {
+    margin-top: clamp(36px, 5svh, 64px);
+    padding-top: 16px;
+  }
+  .education h3 {
+    font-size: clamp(17px, min(1.25vw, 2.2svh), 24px);
+  }
+  .education p,
+  .education-meta {
+    font-size: clamp(14px, min(1vw, 1.8svh), 19px);
+  }
+  .experience-inner,
+  .skills-inner {
+    gap: var(--section-gap);
+    padding-bottom: 20px;
+  }
+  .experience-intro h2 {
+    margin-bottom: 12px;
+  }
+  .skills-intro h2 {
+    margin-bottom: 24px;
+  }
+  .skills-intro .eyebrow {
+    margin-bottom: 18px;
+  }
+  .skills-subtitle {
+    max-width: 20em;
+  }
+  .skills-cards {
+    gap: clamp(12px, 1.8svh, 20px);
+  }
+  .skills-card {
+    padding: clamp(16px, 2.2svh, 26px) clamp(20px, 2vw, 30px);
+  }
+  .skills-card-heading {
+    margin-bottom: clamp(14px, 1.8svh, 22px);
+  }
+  .skills-card-heading h3,
+  .skills-card-heading > span {
+    font-size: 12px;
+  }
+  .skills-technologies {
+    gap: clamp(14px, 2svh, 23px) clamp(18px, 1.6vw, 30px);
+  }
+  .skills-technologies li {
+    font-size: clamp(14px, min(1.1vw, 2svh), 21px);
+    gap: 10px;
+  }
+  .technology-icon {
+    width: clamp(28px, min(1.8vw, 3.4svh), 38px);
+    height: clamp(28px, min(1.8vw, 3.4svh), 38px);
+    flex-basis: clamp(28px, min(1.8vw, 3.4svh), 38px);
+  }
+  .skills-accent {
+    margin-top: 24px;
+  }
+}
+@media (min-width: 1800px) {
+  :root {
+    --space: clamp(88px, 5vw, 140px);
+  }
+}
+@media (min-width: 761px) and (max-height: 800px) {
+  :root {
+    --section-title: 44px;
+    --section-pad: 24px;
+    --section-body: 16px;
+  }
+  .about-art {
+    width: min(90%, 72svh);
+  }
+  .about-footer {
+    margin-top: 30px;
+  }
+  .education {
+    margin-top: 16px;
+  }
+  .education h3 {
+    margin-top: 9px;
+  }
+  .skills-card {
+    padding: 15px 20px;
+  }
+  .skills-card-heading {
+    margin-bottom: 12px;
+  }
+  .skills-technologies {
+    gap: 14px 18px;
+  }
+  .skills-cards {
+    gap: 12px;
+  }
+  .skills-technologies li {
+    font-size: 14px;
+  }
+  .technology-icon {
+    width: 28px;
+    height: 28px;
+    flex-basis: 28px;
+  }
+}
+
+/* Desktop panels use the available browser height as their shared canvas. */
+@media (min-width: 1001px) and (min-height: 600px) {
+  .about-section,
+  .experience-section,
+  .skills-section {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    scroll-margin-top: 0;
+  }
+
+  .about-inner,
+  .experience-inner,
+  .skills-inner {
+    width: 100%;
+    flex: 1;
+    margin-block: 0;
+  }
+
+  .about-inner {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+  }
+
+  .about-content {
+    min-height: 0;
+    padding-block: 2dvh 5dvh;
+  }
+
+  .about-art {
+    width: min(92%, 78dvh);
+  }
+
+  .development-visual {
+    max-height: none;
+  }
+
+  .about-footer {
+    margin-top: 0;
+  }
+
+  .experience-inner {
+    align-items: center;
+  }
+
+  .experience-deck {
+    height: clamp(310px, 46dvh, 650px);
+    margin-top: clamp(40px, 6dvh, 80px);
+  }
+
+  .experience-list {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 78dvh;
+  }
+
+  .experience-entry {
+    flex: 1;
+    display: flex;
+  }
+
+  .experience-select {
+    align-items: center;
+  }
+
+  .experience-company {
+    font-size: clamp(20px, min(1.8vw, 3.1dvh), 40px);
+  }
+
+  .experience-role {
+    font-size: clamp(15px, min(1.25vw, 2.2dvh), 28px);
+  }
+
+  .experience-period,
+  .experience-location {
+    font-size: clamp(12px, min(1vw, 1.7dvh), 20px);
+  }
+
+  .skills-cards {
+    min-height: 78dvh;
+    grid-template-rows: repeat(4, 1fr);
+  }
+
+  .skills-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .skills-technologies li {
+    font-size: clamp(14px, min(1.15vw, 2.2dvh), 27px);
+  }
+
+  .technology-icon {
+    width: clamp(28px, min(2.2vw, 4dvh), 50px);
+    height: clamp(28px, min(2.2vw, 4dvh), 50px);
+    flex-basis: clamp(28px, min(2.2vw, 4dvh), 50px);
+  }
+}
+
+@media (min-width: 1001px) and (min-height: 600px) {
+  :root {
+    --section-title: clamp(40px, min(4.6vw, 7.5dvh), 108px);
+    --section-body: clamp(16px, min(1.55vw, 2.5dvh), 32px);
+  }
+
+  .experience-intro h2 {
+    font-size: var(--section-title);
+  }
+
+  .experience-glass-card h3 {
+    font-size: clamp(26px, min(2.5vw, 4.3dvh), 54px);
+  }
+
+  .experience-card-role {
+    font-size: clamp(14px, min(1.35vw, 2.4dvh), 30px);
+  }
+
+  .experience-card-description {
+    font-size: clamp(13px, min(1.15vw, 2.15dvh), 27px);
+    line-height: 1.6;
+  }
+
+  .experience-card-tags li,
+  .experience-selection-hint {
+    font-size: clamp(11px, min(0.85vw, 1.6dvh), 20px);
+  }
+
+  .projects-section,
+  .contact-section {
+    min-height: 100dvh;
+  }
+}

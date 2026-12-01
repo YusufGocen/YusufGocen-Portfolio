@@ -66,11 +66,6 @@ export function Experience() {
               );
             })}
           </div>
-          <p className="experience-selection-hint">
-            {language === 'en'
-              ? 'Select a company to explore my work.'
-              : 'Şirketi seç, yaptıklarımı keşfet.'}
-          </p>
         </div>
         <ol className="experience-list">
           {experiences.map((experience, index) => (

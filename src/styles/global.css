@@ -54,58 +54,6 @@ html {
   }
 }
 
-/* Geniş monitörlerde içerik de ekranla birlikte büyür. */
-@media (min-width: 1800px) {
-  :root {
-    --space: clamp(88px, 5vw, 160px);
-  }
-  .about-inner,
-  .experience-inner,
-  .skills-inner,
-  .projects-inner,
-  .contact-inner {
-    max-width: 2400px;
-  }
-  .about-title {
-    font-size: clamp(88px, 5.4vw, 132px);
-  }
-  .about-art {
-    width: min(90%, 900px);
-  }
-  .about-footer {
-    margin-top: clamp(64px, 5vw, 120px);
-  }
-  .about-copy > p,
-  .skills-subtitle {
-    font-size: clamp(23px, 1.3vw, 30px);
-    max-width: 27em;
-  }
-  .education h3 {
-    font-size: clamp(21px, 1.25vw, 29px);
-  }
-  .education p,
-  .education-meta {
-    font-size: clamp(17px, 1vw, 23px);
-  }
-  .skills-intro h2 {
-    font-size: clamp(76px, 5vw, 120px);
-  }
-  .skills-technologies li {
-    font-size: clamp(18px, 1.2vw, 28px);
-  }
-  .technology-icon {
-    width: clamp(34px, 2vw, 48px);
-    height: clamp(34px, 2vw, 48px);
-    flex-basis: clamp(34px, 2vw, 48px);
-  }
-  .skills-card {
-    padding: clamp(25px, 1.6vw, 38px);
-  }
-  .projects-heading h2 {
-    font-size: clamp(70px, 4.3vw, 104px);
-  }
-}
-
 /* Dar sütunlarda metin ve etiketler kesilmeden satıra geçer. */
 .experience-heading {
   flex-wrap: wrap;
