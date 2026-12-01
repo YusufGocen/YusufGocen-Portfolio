@@ -1,52 +1,29 @@
+import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/Language';
+import { experiences } from './experienceData';
+import { ExperienceCard } from './ExperienceCard';
 import './experience.css';
 
-const experiences = [
-  {
-    company: 'Doping Hafıza',
-    role: 'Management Trainee (MT)',
-    period: 'Eki — Kas 2026',
-    location: 'İstanbul · Ofisten',
-  },
-  {
-    company: 'NeveraTech',
-    role: 'Frontend Developer',
-    period: 'Şub — Mar 2026',
-    location: 'İstanbul · Uzaktan',
-  },
-  {
-    company: 'Rast Mobile',
-    role: 'Software Developer Intern',
-    period: 'Eyl 2025 — Oca 2026',
-    location: 'İstanbul · Ofisten',
-  },
-  {
-    company: 'FLO Group',
-    role: 'Intern',
-    period: 'Ağu — Eyl 2025',
-    location: 'İstanbul · Uzaktan',
-  },
-  {
-    company: 'Smartiks Technology Solutions',
-    role: 'Long-Term IT Intern',
-    period: 'Eki 2024 — Haz 2025',
-    location: 'İstanbul · Ofisten',
-  },
-];
-
-function OrbitVisual() {
-  return (
-    <img
-      className="experience-orbits"
-      src={`${import.meta.env.BASE_URL}images/experience-orbits.png`}
-      alt=""
-      aria-hidden="true"
-    />
-  );
-}
-
 export function Experience() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const [selected, setSelected] = useState(0);
+  const [order, setOrder] = useState(experiences.map((_, index) => index));
+  const [moving, setMoving] = useState(false);
+  const [returning, setReturning] = useState<number | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const select = (index: number) => {
+    if (index === selected) return;
+    clearTimeout(timer.current);
+    setReturning(selected);
+    setMoving(true);
+    setOrder((current) => [index, ...current.filter((item) => item !== index)]);
+    setSelected(index);
+    timer.current = setTimeout(() => {
+      setMoving(false);
+      setReturning(null);
+    }, 1150);
+  };
   return (
     <section
       id="experience"
@@ -60,24 +37,71 @@ export function Experience() {
           <p className="experience-subtitle">
             {t('Web ve mobil geliştirme yolculuğum.')}
           </p>
-          <OrbitVisual />
+          <div
+            className={`experience-deck ${moving ? 'is-moving' : ''}`}
+            id="experience-selected"
+            role="region"
+            aria-label={
+              language === 'en' ? 'Selected experience' : 'Seçilen deneyim'
+            }
+          >
+            {experiences.map((experience, index) => {
+              const depth = order.indexOf(index);
+              const position =
+                depth === 0
+                  ? 'front'
+                  : depth === 1
+                    ? 'near'
+                    : depth === 2
+                      ? 'far'
+                      : 'hidden';
+              return (
+                <ExperienceCard
+                  key={experience.company}
+                  experience={experience}
+                  index={index}
+                  position={position}
+                  returning={returning === index}
+                />
+              );
+            })}
+          </div>
+          <p className="experience-selection-hint">
+            {language === 'en'
+              ? 'Select a company to explore my work.'
+              : 'Şirketi seç, yaptıklarımı keşfet.'}
+          </p>
         </div>
         <ol className="experience-list">
           {experiences.map((experience, index) => (
-            <li key={experience.company} className="experience-entry">
-              <span className="experience-number">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <div className="experience-detail">
-                <div className="experience-heading">
-                  <h3>{experience.company}</h3>
-                  <span className="experience-period">
-                    {t(experience.period)}
+            <li
+              key={experience.company}
+              className={`experience-entry ${selected === index ? 'is-selected' : ''}`}
+            >
+              <button
+                className="experience-select"
+                onClick={() => select(index)}
+                aria-pressed={selected === index}
+                aria-controls="experience-selected"
+              >
+                <span className="experience-number">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span className="experience-detail">
+                  <span className="experience-heading">
+                    <span className="experience-company">
+                      {experience.company}
+                    </span>
+                    <span className="experience-period">
+                      {t(experience.period)}
+                    </span>
                   </span>
-                </div>
-                <p className="experience-role">{experience.role}</p>
-                <p className="experience-location">{t(experience.location)}</p>
-              </div>
+                  <span className="experience-role">{experience.role}</span>
+                  <span className="experience-location">
+                    {t(experience.location)}
+                  </span>
+                </span>
+              </button>
             </li>
           ))}
         </ol>

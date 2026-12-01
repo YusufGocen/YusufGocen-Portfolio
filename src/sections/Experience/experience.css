@@ -27,9 +27,13 @@
   margin: auto;
   display: grid;
   grid-template-columns: 0.95fr 1.05fr;
+  align-items: center;
   gap: clamp(32px, 5vw, 80px);
   border-bottom: 1px solid #b9ddff45;
   padding-bottom: 20px;
+}
+.experience-intro {
+  min-width: 0;
 }
 .experience-intro .eyebrow {
   margin: 0 0 12px;
@@ -47,40 +51,55 @@
   font-size: clamp(15px, 1.3vw, 19px);
   color: #d4e8ff;
 }
-.experience-orbits {
-  display: block;
-  width: min(100%, clamp(260px, 30vw, 420px));
-  max-height: 460px;
-  height: auto;
-  object-fit: contain;
-  filter: brightness(1.1) saturate(0.78)
-    drop-shadow(0 12px 24px rgb(10 48 115 / 42%))
-    drop-shadow(0 0 22px rgb(44 108 196 / 32%));
-  margin: 16px auto 0;
-  overflow: visible;
-}
-.experience-orbit {
-  animation: experience-float 7s ease-in-out infinite;
-}
-.experience-orbit-1 {
-  animation-delay: -2s;
-}
-.experience-orbit-2 {
-  animation-delay: -4s;
-}
-.experience-orbit-3 {
-  animation-delay: -6s;
-}
 .experience-list {
   list-style: none;
   padding: 0;
   margin: 38px 0 0;
+  min-width: 0;
 }
 .experience-entry {
+  padding: 0;
+  border-top: 1px solid #b9ddff55;
+}
+.experience-select {
+  position: relative;
   display: flex;
+  align-items: flex-start;
   gap: clamp(18px, 2.5vw, 38px);
-  padding: 19px 0;
-  border-top: 1px solid #b9ddff45;
+  width: 100%;
+  padding: 20px 14px;
+  border: 0;
+  border-radius: 12px;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    box-shadow 0.25s;
+}
+.experience-select:hover {
+  background: #d9eeff12;
+}
+.experience-select:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.is-selected .experience-select {
+  background: linear-gradient(110deg, #dcf3ff30, #c3e5ff12);
+  box-shadow: inset 0 0 0 1px #d9efff55;
+}
+.is-selected .experience-select::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 25%;
+  bottom: 25%;
+  width: 3px;
+  border-radius: 3px;
+  background: #e2fbff;
+  box-shadow: 0 0 12px #b3f3ff;
 }
 .experience-number {
   font-size: 17px;
@@ -97,13 +116,14 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 16px;
+  gap: 10px;
+  flex-wrap: wrap;
 }
-.experience-heading h3 {
-  margin: 0;
+.experience-company {
   font-size: clamp(20px, 1.8vw, 28px);
   line-height: 1.25;
   letter-spacing: -0.035em;
+  font-weight: 700;
 }
 .experience-period {
   flex-shrink: 0;
@@ -111,25 +131,317 @@
   color: #deebff;
 }
 .experience-role {
+  display: block;
   margin: 7px 0 5px;
-  color: #a5deff;
+  color: #bfe6ff;
   font-size: clamp(15px, 1.3vw, 19px);
-  font-weight: 600;
+  font-weight: 500;
 }
-.experience-description {
+.experience-location {
+  display: block;
   margin: 0;
-  color: #edf5ff;
-  font-size: clamp(14px, 1.25vw, 18px);
-  line-height: 1.65;
+  font-size: 12px;
+  color: #d5e8ff;
+}
+/* Icy-blue space material on persistent cards that change depth. */
+.experience-deck {
+  position: relative;
+  isolation: isolate;
+  perspective: 1400px;
+  margin: 66px 5% 0 10%;
+  height: 390px;
+}
+.experience-glass-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 23px;
+  overflow: hidden;
+  border: 1px solid #eef4ffb0;
+  background: #d9e6ff;
+  box-shadow:
+    inset 0 1px 0 #c1e9ff45,
+    0 24px 45px #06265040;
+  transition:
+    transform 1100ms cubic-bezier(0.22, 0.75, 0.2, 1),
+    opacity 850ms ease;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  contain: layout style;
+}
+.experience-space-surface {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, #e9f0ff, #c2d6fa 48%, #eff2ff);
+}
+.experience-nebula {
+  position: absolute;
+  width: 140%;
+  height: 70%;
+  border-radius: 50%;
+  filter: blur(24px);
+  pointer-events: none;
+  animation-play-state: paused;
+}
+.nebula-one {
+  left: -25%;
+  top: -18%;
+  background: radial-gradient(ellipse, #77afff70, transparent 65%);
+  transform: rotate(-35deg);
+  animation: experience-nebula-drift 16s ease-in-out infinite alternate;
+}
+.nebula-two {
+  right: -40%;
+  bottom: -15%;
+  background: radial-gradient(
+    ellipse,
+    #7c9fe568,
+    #d5ecff55 40%,
+    transparent 70%
+  );
+  transform: rotate(-35deg);
+  animation: experience-nebula-drift 20s -7s ease-in-out infinite
+    alternate-reverse;
+}
+/* Meteors cross the upper/background area at staggered intervals. */
+.experience-shooting-star {
+  position: absolute;
+  width: 110px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #e7f8ff);
+  border-radius: 50%;
+  opacity: 0;
+  transform: rotate(var(--meteor-angle));
+  transform-origin: right center;
+  animation: experience-meteor 8s linear infinite;
+  animation-play-state: paused;
+  pointer-events: none;
+}
+.experience-shooting-star::after {
+  content: '';
+  position: absolute;
+  right: -1px;
+  top: -1px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 6px #fff,
+    0 0 12px #80bdff;
+}
+.experience-space-surface.is-active .experience-shooting-star {
+  animation-play-state: running;
+}
+@keyframes experience-meteor {
+  0%,
+  50% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(var(--meteor-angle));
+  }
+  53% {
+    opacity: 0.95;
+  }
+  72%,
+  100% {
+    opacity: 0;
+    transform: translate(var(--meteor-x), var(--meteor-y))
+      rotate(var(--meteor-angle));
+  }
+}
+.experience-stars {
+  position: absolute;
+  inset: -4%;
+  animation:
+    experience-star-drift 24s linear infinite alternate,
+    experience-star-glow 6s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+.experience-stars i {
+  position: absolute;
+  width: var(--star-size);
+  height: var(--star-size);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 5px #fff,
+    0 0 9px #8bc2ff;
+  opacity: 0.8;
+}
+.experience-space-surface.is-active .experience-nebula,
+.experience-space-surface.is-active .experience-stars,
+.experience-space-surface.is-active .experience-stars i {
+  animation-play-state: running;
+}
+@keyframes experience-nebula-drift {
+  to {
+    transform: translate(28px, 18px) rotate(-22deg) scale(1.12);
+  }
+}
+@keyframes experience-star-drift {
+  to {
+    transform: translate(12px, -16px);
+  }
+}
+@keyframes experience-star-glow {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 0.95;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .experience-space-surface * {
+    animation: none !important;
+  }
+}
+.experience-card-content {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(23px, 2.2vw, 38px);
+  color: #102c58;
+}
+.experience-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 33px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #315d93;
+}
+.experience-moon {
+  display: block;
+  position: absolute;
+  right: -26px;
+  top: -40px;
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  overflow: hidden;
+  opacity: 0.92;
+  background:
+    linear-gradient(135deg, #99c1ef, #759dd6),
+    url('/textures/moon.jpg') 43% 49% / 220% 110%;
+  background-blend-mode: screen;
+  filter: brightness(1.03) contrast(0.96);
+  box-shadow:
+    inset -18px -9px 25px #456fa65c,
+    inset 3px 3px 8px #f1f8ff80,
+    0 0 16px #f0faff60;
+  transform: rotate(-18deg);
+}
+.experience-moon::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at 29% 26%,
+    #edf6ff18 0%,
+    transparent 40%,
+    #6f9dd12b 66%,
+    #4974ac60 100%
+  );
+  box-shadow: inset 0 0 3px #d3e9ff90;
+}
+.experience-glass-card h3 {
+  font-size: clamp(24px, 2.35vw, 39px);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  margin: 18px 0 8px;
   overflow-wrap: anywhere;
 }
-@keyframes experience-float {
-  0%,
-  100% {
-    transform: translateY(0);
+.experience-card-role {
+  font-size: clamp(14px, 1.2vw, 19px);
+  color: #315782;
+  margin: 0;
+}
+.experience-card-description {
+  font-size: clamp(14px, 1.05vw, 17px);
+  line-height: 1.75;
+  margin: 22px 0;
+  color: #193d6a;
+}
+.experience-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  list-style: none;
+  margin: auto 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid #3e74b33b;
+}
+.experience-card-tags li {
+  border: 1px solid #2a69ac40;
+  background: #edf8ff66;
+  border-radius: 18px;
+  padding: 6px 10px;
+  font-size: 11px;
+}
+.experience-selection-hint {
+  text-align: center;
+  font-size: 12px;
+  margin: 25px 0 0;
+  color: #e0efff;
+}
+.card-position-front {
+  z-index: 5;
+  transform: translate3d(0, 0, 35px) rotateY(-4deg) rotateZ(-2deg);
+  opacity: 1;
+}
+.card-position-near {
+  z-index: 3;
+  transform: translate3d(-32px, -24px, -60px) rotateY(-9deg) rotateZ(-6deg);
+  opacity: 0.6;
+  pointer-events: none;
+}
+.card-position-far {
+  z-index: 2;
+  transform: translate3d(-60px, -44px, -120px) rotateY(-13deg) rotateZ(-10deg);
+  opacity: 0.35;
+  pointer-events: none;
+}
+.card-position-out {
+  z-index: 6;
+  transform: translate3d(95px, 30px, 115px) rotateY(24deg) rotateZ(9deg)
+    scale(0.94);
+  opacity: 0;
+  pointer-events: none;
+}
+.card-position-hidden {
+  z-index: 0;
+  transform: translate3d(-90px, -70px, -250px);
+  opacity: 0;
+  pointer-events: none;
+}
+@media (min-width: 1800px) {
+  .experience-company {
+    font-size: clamp(28px, 1.8vw, 42px);
   }
-  50% {
-    transform: translateY(-7px);
+  .experience-deck {
+    height: clamp(440px, 24vw, 600px);
+  }
+  .experience-glass-card h3 {
+    font-size: clamp(38px, 2.3vw, 56px);
+  }
+  .experience-card-role {
+    font-size: clamp(19px, 1.2vw, 28px);
+  }
+  .experience-card-description {
+    font-size: clamp(18px, 1.1vw, 25px);
+  }
+  .experience-card-tags li {
+    font-size: clamp(12px, 0.75vw, 18px);
+  }
+  .experience-select {
+    padding-block: clamp(22px, 1.5vw, 36px);
   }
 }
 @media (max-width: 1100px) {
@@ -137,8 +449,10 @@
     flex-direction: column;
     gap: 6px;
   }
-  .experience-list {
-    margin-top: 32px;
+  .experience-deck {
+    margin-left: 9%;
+    margin-right: 0;
+    height: 440px;
   }
 }
 @media (max-width: 760px) {
@@ -148,48 +462,109 @@
   }
   .experience-inner {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 25px;
   }
-  .experience-intro {
-    position: relative;
-  }
-  .experience-orbits {
-    position: absolute;
-    right: -90px;
-    top: -45px;
-    width: clamp(180px, 48vw, 280px);
-    max-height: 350px;
-    margin: 0;
-    opacity: 0.25;
-    pointer-events: none;
+  .experience-deck {
+    max-width: 490px;
+    margin: 55px auto 0;
+    width: 84%;
+    height: 430px;
   }
   .experience-list {
-    position: relative;
-    margin-top: 12px;
+    margin-top: 0;
   }
-  .experience-entry {
-    padding: 17px 0;
+  .experience-select {
+    padding: 17px 12px;
     gap: 18px;
   }
-  .experience-heading h3 {
-    font-size: 21px;
+  .experience-heading {
+    flex-direction: row;
   }
-  .experience-period {
-    font-size: 13px;
+  .experience-company {
+    font-size: 21px;
   }
   .experience-role {
     font-size: 16px;
-    margin-bottom: 5px;
+  }
+  .experience-card-content {
+    padding: 24px;
+  }
+  .card-position-front {
+    transform: translate3d(0, 0, 0) rotateZ(-2deg);
+  }
+  .card-position-near {
+    transform: translate3d(-14px, -15px, -60px) rotateZ(-5deg);
+  }
+  .card-position-far {
+    transform: translate3d(-28px, -29px, -120px) rotateZ(-8deg);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .experience-orbit {
-    animation: none;
+  .experience-glass-card,
+  .experience-select {
+    transition: none;
   }
 }
 
-.experience-location {
-  margin: 0;
-  font-size: 12px;
-  color: #d5e8ff;
+/* Pause background work while the deck is moving; the card pixels stay cached. */
+.experience-deck.is-moving .experience-space-surface * {
+  animation-play-state: paused !important;
+}
+
+/* A slow, curved exchange: front card travels around the edge into the stack. */
+.experience-deck {
+  --deck-front: translate3d(0, 0, 35px) rotateY(-4deg) rotateZ(-2deg);
+  --deck-near: translate3d(-32px, -24px, -60px) rotateY(-9deg) rotateZ(-6deg);
+}
+.experience-deck.is-moving .card-position-front {
+  animation: experience-rise-front 1100ms cubic-bezier(0.22, 0.75, 0.2, 1) both;
+}
+.experience-deck.is-moving .is-returning {
+  animation: experience-return-back 1100ms cubic-bezier(0.22, 0.75, 0.2, 1) both;
+}
+@keyframes experience-rise-front {
+  0% {
+    transform: var(--deck-near);
+    opacity: 0.6;
+  }
+  45% {
+    transform: translate3d(-30px, -34px, -10px) rotateY(-11deg) rotateZ(-5deg);
+    opacity: 1;
+  }
+  100% {
+    transform: var(--deck-front);
+    opacity: 1;
+  }
+}
+@keyframes experience-return-back {
+  0% {
+    transform: var(--deck-front);
+    opacity: 1;
+    z-index: 6;
+  }
+  42% {
+    transform: translate3d(90px, 18px, 65px) rotateY(17deg) rotateZ(5deg);
+    opacity: 1;
+    z-index: 6;
+  }
+  55% {
+    z-index: 3;
+  }
+  100% {
+    transform: var(--deck-near);
+    opacity: 0.6;
+    z-index: 3;
+  }
+}
+@media (max-width: 760px) {
+  .experience-deck {
+    --deck-front: translate3d(0, 0, 0) rotateZ(-2deg);
+    --deck-near: translate3d(-14px, -15px, -60px) rotateZ(-5deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .experience-deck.is-moving .card-position-front,
+  .experience-deck.is-moving .is-returning {
+    animation: none;
+  }
 }

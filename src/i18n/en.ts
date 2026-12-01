@@ -26,6 +26,7 @@ export const english: Record<string, string> = {
   'Eki — Kas 2026': 'Oct — Nov 2026',
   'Şub — Mar 2026': 'Feb — Mar 2026',
   'Eyl 2025 — Oca 2026': 'Sep 2025 — Jan 2026',
+  'Eki 2025 — Oca 2026': 'Oct 2025 — Jan 2026',
   'Ağu — Eyl 2025': 'Aug — Sep 2025',
   'Eki 2024 — Haz 2025': 'Oct 2024 — Jun 2025',
   'İstanbul · Uzaktan': 'Istanbul · Remote',
